@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    let cars = ["TOYOTA", "BMW", "HONDA"];
+    const addCar = newCar => {
+      cars.push(newCar)
+    }
+
+    const displayCars = () => {
+      document.write(cars) 
+    }
+
+    displayCars();
+    addCar("MERCEDES");
+    displayCars();
+
+    //Async
+    const addCar_async = (newCar) =>  {
+      setTimeout(() => {
+        cars.push(newCar)
+      },2000);
+    }
+
+    const display_async = () => {
+      setTimeout(()=>{
+        document.write("<br /> cars",cars)
+      },3000);
+    }
+
+    display_async();
+    addCar_async("SHAKTIMAN");
+    display_async();
+
+    //callback - pass the 2nd function to 1st function
+     const addCar_Cb = (newCar, callBack) =>  {
+      setTimeout(() => {
+        cars.push(newCar);
+        callBack()
+      },2000);
+    };
+
+    display_async();
+    addCar_Cb('TESLA',display_async);
+
+    //promise -
+    //async await
+    const add_promise = (newCar) => {
+      return new Promise((resolve, reject) =>{
+        let error = false;
+       
+        if(error) {
+          reject ()
+          console.log("reject");
+        }else {
+          cars.push(newCar)
+          console.log("Push")
+          resolve()
+        }
+      });
+    }
+
+    // add_prmoise("NARAYANI")
+      // .then(display_async)
+      // .catch(() => {document.write('<br/> Something went wrong')});
+
+      const demoFunction = async () => {
+        await add_promise("BEING HUMAN");
+        display_async();
+      }
+      demoFunction();
+
+      username = /^[a-zA-Z0-9_]{3,}$/
+      document.write("<br> Username test: ",username);
+      
+  </script>
+</body>
+</html>
